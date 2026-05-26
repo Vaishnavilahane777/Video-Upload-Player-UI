@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Upload & Player UI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Create & Preview</p>
+        <h1>Video Upload & Player UI</h1>
+        <p class="intro">Upload a video, add a title and description, then preview it in a modern custom player with progress, volume, and fullscreen controls.</p>
+      </div>
+    </header>
+
+    <main class="content-grid">
+      <section class="card upload-panel">
+        <h2>Upload Video</h2>
+        <form id="uploadForm">
+          <label for="videoTitle">Title</label>
+          <input id="videoTitle" name="videoTitle" type="text" placeholder="Enter video title" required />
+
+          <label for="videoDescription">Description</label>
+          <textarea id="videoDescription" name="videoDescription" rows="4" placeholder="Enter a short description" required></textarea>
+
+          <label for="videoFile">Video File</label>
+          <input id="videoFile" name="videoFile" type="file" accept="video/*" required />
+
+          <button type="submit" class="primary-btn">Upload and Preview</button>
+        </form>
+        <p class="hint">Supported formats: MP4, WebM, OGG. Maximum file size depends on your browser.</p>
+      </section>
+
+      <section class="card player-panel">
+        <div class="player-header">
+          <div>
+            <h2>Video Preview</h2>
+            <p id="videoMeta" class="meta-text">Upload a video to start playback.</p>
+          </div>
+          <span id="statusBadge" class="status-badge">Ready</span>
+        </div>
+
+        <div class="video-box">
+          <video id="previewVideo" preload="metadata" playsinline>
+            Your browser does not support the video element.
+          </video>
+          <div class="video-overlay" id="videoOverlay">
+            <div>
+              <p class="overlay-title">Upload a video</p>
+              <p>Use the form to select a file and preview it here.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls" aria-label="Video controls">
+          <button id="playPauseBtn" class="control-btn" type="button" disabled aria-label="Play video">Play</button>
+          <div class="progress-group">
+            <span id="currentTime">00:00</span>
+            <input id="progressBar" type="range" min="0" max="100" value="0" step="0.1" disabled aria-label="Video progress" />
+            <span id="durationTime">00:00</span>
+          </div>
+          <div class="volume-group">
+            <button id="muteBtn" class="control-btn" type="button" disabled aria-label="Mute volume">🔊</button>
+            <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="1" disabled aria-label="Volume control" />
+          </div>
+          <button id="fullscreenBtn" class="control-btn" type="button" disabled aria-label="Enter fullscreen">⛶</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
